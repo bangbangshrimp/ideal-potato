@@ -1,412 +1,1081 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ruhin Chakravarty's CS 180 AI Portfolio">
-    <title>Ruhin Chakravarty | CS 180 Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CS 180 portfolio with five learning outcomes and supporting references.">
+  <title>Ruhin Chakravarty | CS 180 Portfolio</title>
 
-    <style>
-        /* ===== GENERAL STYLING ===== */
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #160b24;
+      --panel: #211032;
+      --panel-soft: #1c0e2c;
+      --border: rgba(178, 126, 241, 0.25);
+      --accent: #b785ff;
+      --accent-light: #dfc8ff;
+      --text: #f8f4ff;
+      --muted: #cbbce0;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        html {
-            scroll-padding-top: 80px;
-        }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #160b24;
-            color: #f5f0fa;
-            line-height: 1.7;
-        }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background:
+        radial-gradient(
+          circle at 85% 5%,
+          rgba(112, 45, 187, 0.24),
+          transparent 28%
+        ),
+        radial-gradient(
+          circle at 10% 48%,
+          rgba(96, 45, 151, 0.12),
+          transparent 30%
+        ),
+        var(--bg);
+    }
 
-        /* ===== NAVIGATION ===== */
+    a {
+      color: var(--accent-light);
+    }
 
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(22, 11, 36, 0.95);
-            border-bottom: 1px solid #4b2770;
-            backdrop-filter: blur(10px);
-        }
+    a:hover {
+      color: #fff;
+    }
 
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 18px 25px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+    a:focus-visible {
+      outline: 2px solid var(--accent-light);
+      outline-offset: 4px;
+    }
 
-        .nav-links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 25px;
-            list-style: none;
-        }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(22, 11, 36, 0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
 
-        .nav-links a {
-            color: #e9d9ff;
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: bold;
-            transition: 0.3s ease;
-        }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
 
-        .nav-links a:hover {
-            color: #b77aff;
-        }
+    .brand {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
 
-        /* ===== HERO / ABOUT ME ===== */
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+    }
 
-        .hero {
-            min-height: 90vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 100px 30px;
-        }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 600;
+    }
 
-        .hero-label {
-            color: #a86ee8;
-            font-size: 1rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 15px;
-        }
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: #fff;
+    }
 
-        .hero h1 {
-            font-size: clamp(3rem, 8vw, 6rem);
-            line-height: 1.05;
-            margin-bottom: 50px;
-            color: #ffffff;
-        }
+    main {
+      width: min(100% - 36px, 1040px);
+      margin: 0 auto;
+    }
 
-        .about-content {
-            max-width: 850px;
-        }
+    section {
+      scroll-margin-top: 105px;
+    }
 
-        .about-content h2 {
-            color: #b77aff;
-            font-size: 2rem;
-            margin-bottom: 25px;
-        }
+    .hero {
+      padding: 85px 0 50px;
+    }
 
-        .about-content p {
-            color: #ddd1e8;
-            font-size: 1.05rem;
-            margin-bottom: 22px;
-        }
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 0.84rem;
+      letter-spacing: 0.18em;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
 
-        /* ===== GENERAL SECTIONS ===== */
+    h1 {
+      font-size: clamp(2.5rem, 7vw, 4.7rem);
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+      margin: 0 0 28px;
+    }
 
-        section {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 110px 30px;
-        }
+    h2 {
+      font-size: clamp(1.55rem, 3.5vw, 2.1rem);
+      line-height: 1.3;
+      margin: 5px 0 16px;
+      letter-spacing: -0.02em;
+    }
 
-        .section-number {
-            color: #a86ee8;
-            font-size: 0.9rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-        }
+    h3 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
 
-        section h2 {
-            color: #ffffff;
-            font-size: clamp(2rem, 5vw, 3.2rem);
-            margin-bottom: 30px;
-        }
+    p {
+      margin: 0 0 17px;
+    }
 
-        .outcome-card {
-            background: #211032;
-            border: 1px solid #4b2770;
-            border-radius: 16px;
-            padding: 35px;
-            box-shadow:
-            0 10px 30px rgba(0, 0, 0, 0.25),
-            0 0 18px rgba(139, 77, 204, 0.18);
-        }
+    p:last-child {
+      margin-bottom: 0;
+    }
 
-        .outcome-card h3 {
-            color: #c99cff;
-            font-size: 1.25rem;
-            margin-bottom: 25px;
-        }
-
-        .coming-soon {
-            color: #b9a8c8;
-            font-style: italic;
-            border-left: 3px solid #8b4dcc;
-            padding-left: 15px;
-        }
-
-        /* ===== AI USE SECTION ===== */
-
-        .ai-log {
-            background: #211032;
-            border: 1px solid #4b2770;
-            border-radius: 16px;
-            padding: 35px;
-            box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.25),
+    .intro-card,
+    .outcome-card,
+    .ai-log {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--panel);
+      box-shadow:
+        0 14px 42px rgba(0, 0, 0, 0.19),
         0 0 18px rgba(139, 77, 204, 0.18);
-        }
+    }
 
-        .ai-log p {
-            color: #ddd1e8;
-            margin-bottom: 15px;
-        }
+    .intro-card {
+      padding: 34px;
+    }
 
-        .ai-log strong {
-            color: #c99cff;
-        }
+    .intro-card h2 {
+      margin-top: 0;
+    }
 
-        /* ===== FOOTER ===== */
+    .intro-card p,
+    .outcome-card p {
+      color: #eadff5;
+    }
 
-        footer {
-            text-align: center;
-            padding: 50px 20px;
-            border-top: 1px solid #4b2770;
-            color: #9f8baa;
-        }
+    .outcome-card {
+      margin: 28px 0;
+      padding: 34px;
+    }
 
-        /* ===== MOBILE RESPONSIVENESS ===== */
+    .outcome-number {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.83rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
 
-        @media (max-width: 700px) {
-            .nav-links {
-                gap: 12px;
-            }
+    .full-outcome {
+      color: var(--accent-light);
+      font-size: 0.95rem;
+      margin: 0 0 24px;
+      font-weight: 600;
+    }
 
-            .nav-links a {
-                font-size: 0.8rem;
-            }
+    .entry p {
+      margin-bottom: 18px;
+    }
 
-            .hero {
-                padding: 80px 20px;
-            }
+    .references {
+      margin-top: 31px;
+      padding-top: 23px;
+      border-top: 1px solid var(--border);
+    }
 
-            section {
-                padding: 80px 20px;
-            }
+    .references h3 {
+      color: #fff;
+    }
 
-            .outcome-card,
-            .ai-log {
-                padding: 25px;
-            }
-        }
-    </style>
+    .references-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 13px;
+    }
+
+    .references-list li {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      color: var(--muted);
+      font-size: 0.91rem;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .ref-number {
+      color: var(--accent-light);
+      min-width: 27px;
+      flex: none;
+      font-weight: 700;
+    }
+
+    .references-list a {
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    .section-home {
+      display: inline-block;
+      margin-top: 23px;
+      font-size: 0.89rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .ai-log {
+      padding: 34px;
+      margin: 38px 0 72px;
+    }
+
+    .ai-log p {
+      color: var(--muted);
+    }
+
+    .ai-entry {
+      border-top: 1px solid var(--border);
+      margin-top: 25px;
+      padding-top: 24px;
+    }
+
+    .ai-entry h3 {
+      color: var(--accent-light);
+      margin-bottom: 12px;
+    }
+
+    .ai-entry h4 {
+      color: var(--accent-light);
+      font-size: 0.95rem;
+      margin: 7px 0 16px;
+    }
+
+    .ai-entry strong {
+      color: var(--text);
+    }
+
+    .transcript {
+      margin-top: 18px;
+      background: rgba(15, 8, 27, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    .transcript summary {
+      cursor: pointer;
+      color: var(--accent-light);
+    }
+
+    .transcript p {
+      margin: 14px 0;
+    }
+
+    .transcript p:last-child {
+      margin-bottom: 0;
+    }
+
+    footer {
+      color: var(--muted);
+      padding: 25px 16px 38px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 650px) {
+      .hero {
+        padding: 54px 0 28px;
+      }
+
+      .nav-inner {
+        justify-content: center;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: 8px 13px;
+      }
+
+      .intro-card,
+      .outcome-card,
+      .ai-log {
+        padding: 23px 20px;
+      }
+
+      .outcome-card {
+        margin: 20px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-    <!-- ===== STICKY NAVIGATION ===== -->
+  <!-- NAVIGATION -->
 
-    <nav>
-        <div class="nav-container">
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#history">History</a></li>
-                <li><a href="#ethics">Ethics</a></li>
-                <li><a href="#techniques">AI Techniques</a></li>
-                <li><a href="#machine-learning">Machine Learning</a></li>
-                <li><a href="#generative-ai">Generative AI</a></li>
-                <li><a href="#ai-use">AI Use</a></li>
-            </ul>
-        </div>
-    </nav>
+  <nav aria-label="Main navigation">
+    <div class="nav-inner">
 
-    <!-- ===== ABOUT ME ===== -->
+      <a class="brand" href="#home">
+        CS 180 PORTFOLIO
+      </a>
 
-    <header class="hero" id="home">
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#history">History</a>
+        <a href="#ethics">Ethics</a>
+        <a href="#techniques">AI Techniques</a>
+        <a href="#machine-learning">Machine Learning</a>
+        <a href="#generative-ai">Generative AI</a>
+        <a href="#ai-use">AI Use</a>
+      </div>
 
-        <div class="hero-label">CS 180 Portfolio</div>
+    </div>
+  </nav>
 
-        <h1>Ruhin Chakravarty</h1>
 
-        <div class="about-content">
-            <h2>About Me</h2>
+  <main>
 
-            <p>
-                Hello, my name is Ruhin Chakravarty. I am a sophomore at Drexel University majoring in Computer Science. I have chosen to take this CS 180 course because I want to be able to get a head start on my education in AI, since I want to do something with AI in the future for my career. I feel like AI is the future for a majority of people in the future, and companies will have to start adapting to AI to be able to keep up with this future. One time AI did show up in my life was when I was trying to organize my study schedule for my finals. AI was able to help me to create an efficient study schedule for all my final exams, which led to more success during my finals than would have happened had I not been effective with my studying.
-            </p>
+    <!-- HOME / ABOUT ME -->
 
-            <p>
-                One honest concern I have about AI has to do with the recent headlines about how AI might be getting out of control and could end humanity in a few decades. While I don’t think this is entirely true, I feel like employees coming out and saying things like this about AI should bring up conversations about how to properly control and use AI to humanity’s benefit, and make sure we use it as a tool for success for the human race. The course objective I’m most curious about is “Describe how core AI techniques such as search and adversarial reasoning are used to model intelligent behavior.” This interests me because I have always wondered how AI was able to develop to the point that it is at right now, since it seems like something magical. Something about me is that I am a big Philly sports fan. I love all the Philly area teams and I’m always excited to cheer them on.
-            </p>
-        </div>
+    <section class="hero" id="home">
 
-    </header>
+      <p class="eyebrow">CS 180 Portfolio</p>
+      <h1>Ruhin Chakravarty</h1>
 
-    <!-- ===== OUTCOME 1 ===== -->
+      <div class="intro-card">
 
-    <section id="history">
-        <div class="section-number">Outcome 01</div>
-        <h2>History</h2>
+        <h2>About Me</h2>
 
-        <div class="outcome-card">
-            <h3>
-                Explain key moments in the historical development of AI and ML and relate them to modern AI systems.
-            </h3>
+        <p>Hello, my name is Ruhin Chakravarty. I am a sophomore at Drexel University majoring in Computer Science. I have chosen to take this CS 180 course because I want to be able to get a head start on my education in AI, since I want to do something with AI in the future for my career. I feel like AI is the future for a majority of people in the future, and companies will have to start adapting to AI to be able to keep up with this future. One time AI did show up in my life was when I was trying to organize my study schedule for my finals. AI was able to help me to create an efficient study schedule for all my final exams, which led to more success during my finals than would have happened had I not been effective with my studying.</p>
 
-            <p class="coming-soon">
-                Evidence coming soon
-            </p>
-        </div>
+        <p>One honest concern I have about AI has to do with the recent headlines about how AI might be getting out of control and could end humanity in a few decades. While I don’t think this is entirely true, I feel like employees coming out and saying things like this about AI should bring up conversations about how to properly control and use AI to humanity’s benefit, and make sure we use it as a tool for success for the human race. The course objective I’m most curious about is “Describe how core AI techniques such as search and adversarial reasoning are used to model intelligent behavior.” This interests me because I have always wondered how AI was able to develop to the point that it is at right now, since it seems like something magical. Something about me is that I am a big Philly sports fan. I love all the Philly area teams and I’m always excited to cheer them on.</p>
+
+      </div>
     </section>
 
-    <!-- ===== OUTCOME 2 ===== -->
 
-    <section id="ethics">
-        <div class="section-number">Outcome 02</div>
-        <h2>Ethics</h2>
+    <!-- LEARNING OUTCOME 1 -->
 
-        <div class="outcome-card">
-            <h3>
-                Identify and discuss ethical issues associated with AI and ML and their societal implications.
-            </h3>
+    <section class="outcome-card" id="history">
 
-            <p class="coming-soon">
-                Evidence coming soon
-            </p>
-        </div>
+      <span class="outcome-number">Learning Outcome 01</span>
+
+      <h2>AI History &amp; Development</h2>
+
+      <p class="full-outcome">
+        Explain key moments in the historical development of AI and ML
+        and relate them to modern AI systems.
+      </p>
+
+      <div class="entry">
+
+        <p>I considered an app that provides real-time subtitles for basketball matches. Google’s Live Transcribe app does this on an Android phone and can recognize further sounds, including laughter and music, which may be important in a noisy basketball match. This allowed me to relate AI’s past to a potentially relevant application.</p>
+
+        <p>IBM’s ‘The History of Artificial Intelligence’ article describes how the 1956 Dartmouth workshop is commonly recognized as the start of the AI discipline. At first, AI’s operated by following a set of rules to complete a task. Someone with an unusual way of speaking, or who uses a new expression, would present difficulties for such an AI. Therefore, early AI struggled to adapt to novel situations.</p>
+
+        <p>AI then shifted to analyzing data and learned from this to carry out a task. For instance, a model could be trained on numerous audio files and the correct text versions of these. If a player’s name is difficult to recognize, contextual words may allow a model to more accurately predict which name is being referred to. Here, I have related ML development to an up-to-date audio-related application.</p>
+
+        <p>Furthermore, I believe that reflecting on the AI winters is important. Although an AI may perform well in one instance, it is by no means guaranteed that it will always do so. Were I to test the aforementioned app, I would investigate its performance in a range of conditions such as various accents, noisy environments and differing speeds of speech so that I was confident in its reliability for a live basketball match.</p>
+
+      </div>
+
+      <div class="references">
+
+        <h3>References</h3>
+
+        <ul class="references-list">
+
+          <li>
+            <span class="ref-number">1.</span>
+            <span>
+              IBM. (n.d.) The history of artificial intelligence.
+              <em>IBM Think.</em>
+              <a href="https://www.ibm.com/think/topics/history-of-artificial-intelligence" target="_blank" rel="noopener noreferrer">ibm.com/think/topics/history-of-artificial-intelligence</a>
+            </span>
+          </li>
+
+          <li>
+            <span class="ref-number">7.</span>
+            <span>
+              Google. (n.d.) Use Live Transcribe.
+              <em>Android Accessibility Help.</em>
+              <a href="https://support.google.com/accessibility/android/answer/9158064" target="_blank" rel="noopener noreferrer">support.google.com/accessibility/android/answer/9158064</a>.
+            </span>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <a class="section-home" href="#home">
+        &larr; Home / About Me
+      </a>
+
     </section>
 
-    <!-- ===== OUTCOME 3 ===== -->
 
-    <section id="techniques">
-        <div class="section-number">Outcome 03</div>
-        <h2>AI Techniques</h2>
+    <!-- LEARNING OUTCOME 2 -->
 
-        <div class="outcome-card">
-            <h3>
-                Describe how core AI techniques such as search and adversarial reasoning are used to model intelligent behavior.
-            </h3>
+    <section class="outcome-card" id="ethics">
 
-            <p class="coming-soon">
-                Evidence coming soon
-            </p>
-        </div>
+      <span class="outcome-number">Learning Outcome 02</span>
+
+      <h2>AI Ethics &amp; Society</h2>
+
+      <p class="full-outcome">
+        Identify and discuss ethical issues associated with AI and ML
+        and their societal implications.
+      </p>
+
+      <div class="entry">
+
+        <p>I considered a novel application for AI in schools in which software is used to supervise students taking online examinations. Should a program detect that a student is frequently averting their gaze, it may wrongly assume that this behavior is nefarious. Even if a student was merely daydreaming or briefly looked away, they may thus be falsely accused of wrongdoing despite having in fact done nothing wrong.</p>
+
+        <p>According to the Center for Democracy and Technology, head, eye and body movement can all be tracked by online supervision programs. Students with disabilities can also be singled out by such programs as their disability-associated behavior or movement may differ. As we learned in Week 3, although applying the same rules to all students appears equitable, this is not always the case and inequity can occur.</p>
+
+        <p>Additionally, the principle of proportionate trust is relevant. Although a supervisor program may highlight an issue relating to a student, a teacher should investigate further and not automatically assume that cheating has occurred. Due to the potentially severe ramifications (for instance, an academic penalty could affect a student’s grade or history), I believe that a human should always investigate and hear a student’s perspective in these circumstances.</p>
+
+        <p>Privacy is also relevant here. Software may film students in their personal environment. The European Data Protection Supervisor highlights that some online supervision programs utilize an additional camera to obtain a wider view of a student’s room. It also cautions that there can be privacy issues around recording video and audio in private areas. Again, this illustrates that both technological design and human decision-making are integral to implementing ethically sound AI.</p>
+
+      </div>
+
+      <div class="references">
+
+        <h3>References</h3>
+
+        <ul class="references-list">
+
+          <li>
+            <span class="ref-number">2.</span>
+            <span>
+              Brown, L. X. Z. (2020, November 16).
+              How automated test proctoring software discriminates against disabled students.
+              <em>Center for Democracy and Technology.</em>
+              <a href="https://cdt.org/insights/how-automated-test-proctoring-software-discriminates-against-disabled-students/" target="_blank" rel="noopener noreferrer">cdt.org/insights/how-automated-test-proctoring-software-discriminates-against-disabled-students/</a>
+            </span>
+          </li>
+
+          <li>
+            <span class="ref-number">8.</span>
+            <span>
+              European Data Protection Supervisor. (n.d.).
+              Automated proctoring.
+              <em>EDPS TechSonar.</em>
+              <a href="https://www.edps.europa.eu/data-protection/technology-monitoring/techsonar/automated-proctoring_en" target="_blank" rel="noopener noreferrer">edps.europa.eu/data-protection/technology-monitoring/techsonar/automated-proctoring_en</a>.
+            </span>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <a class="section-home" href="#home">
+        &larr; Home / About Me
+      </a>
+
     </section>
 
-    <!-- ===== OUTCOME 4 ===== -->
 
-    <section id="machine-learning">
-        <div class="section-number">Outcome 04</div>
-        <h2>Machine Learning</h2>
+    <!-- LEARNING OUTCOME 3 -->
 
-        <div class="outcome-card">
-            <h3>
-                Explain fundamental machine learning approaches and distinguish between major learning paradigms.
-            </h3>
+    <section class="outcome-card" id="techniques">
 
-            <p class="coming-soon">
-                Evidence coming soon
-            </p>
-        </div>
+      <span class="outcome-number">Learning Outcome 03</span>
+
+      <h2>Search &amp; Adversarial Reasoning</h2>
+
+      <p class="full-outcome">
+        Describe how core AI techniques such as search and adversarial
+        reasoning are used to model intelligent behavior.
+      </p>
+
+      <div class="entry">
+
+        <p>Being a keen Philadelphia sports fan, I considered how AI may assist a football coach to choose a play in a tight game. The coach must take into account several factors such as the current score, remaining time, and down and distance. Football teams can either run or pass the ball. The coach will aim to select the play most likely to result in a team’s victory.</p>
+
+        <p>Although a search tree could visually represent various plays alongside their potential outcomes, football differs from navigating a cave, as the opposing team will endeavor to prevent a team from succeeding. Furthermore, a defense’s reaction to a given play may vary. Thus, an offense must consider how a defense will respond. Consequently, adversarial search is a relevant concept in this scenario.</p>
+
+        <p>As explained by the Computer History Museum, the minimax technique considers both potential moves and the opponent’s likely subsequent moves in order to determine the most appropriate course of action. Alpha-beta pruning is also utilized to disregard sections of a search tree which cannot improve a decision – an efficient process. Within the football example, an AI could analyze different plays, whilst also considering the most effective defense responses. Pruning would enable it to disregard sub-optimal decisions.</p>
+
+        <p>Whilst the mini-game trees analyzed in class were relatively simple, actual football would continue to pose greater challenges. The NFL’s Next Gen Stats Decision Guide already analyses fourth-down decisions by assessing both the likelihood of victory and of achieving a first down. Rather than strictly applying the precise minimax approach we analyzed, this resource employs machine learning models. Nonetheless, it demonstrates how computers can be employed to analyze options within a game. I would again value this analysis as another point of view, however, and would not rely upon it to guarantee success.</p>
+
+      </div>
+
+      <div class="references">
+
+        <h3>References</h3>
+
+        <ul class="references-list">
+
+          <li>
+            <span class="ref-number">3.</span>
+            <span>
+              Computer History Museum. (n.d.)
+              The minimax algorithm and alpha-beta pruning.
+              <em>Mastering the Game.</em>
+              <a href="https://www.computerhistory.org/chess/thm-42b86c6ab9811/" target="_blank" rel="noopener noreferrer">computerhistory.org/chess/thm-42b86c6ab9811/</a>
+            </span>
+          </li>
+
+          <li>
+            <span class="ref-number">9.</span>
+            <span>
+              Next Gen Stats Analytics Team. (2021, September 7).
+              Introducing the Next Gen Stats Decision Guide:
+              A new analytics tool for fourth down, two-point conversions.
+              <em>NFL.com.</em>
+              <a href="https://www.nfl.com/news/introducing-the-next-gen-stats-decision-guide-a-new-analytics-tool-for-fourth-do" target="_blank" rel="noopener noreferrer">nfl.com/news/introducing-the-next-gen-stats-decision-guide-a-new-analytics-tool-for-fourth-do</a>.
+            </span>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <a class="section-home" href="#home">
+        &larr; Home / About Me
+      </a>
+
     </section>
 
-    <!-- ===== OUTCOME 5 ===== -->
 
-    <section id="generative-ai">
-        <div class="section-number">Outcome 05</div>
-        <h2>Generative AI</h2>
+    <!-- LEARNING OUTCOME 4 -->
 
-        <div class="outcome-card">
-            <h3>
-                Describe how generative AI and large language models operate at a conceptual level and evaluate their appropriate use.
-            </h3>
+    <section class="outcome-card" id="machine-learning">
 
-            <p class="coming-soon">
-                Evidence coming soon
-            </p>
-        </div>
+      <span class="outcome-number">Learning Outcome 04</span>
+
+      <h2>Machine Learning Approaches</h2>
+
+      <p class="full-outcome">
+        Explain fundamental machine learning approaches and distinguish
+        between major learning paradigms.
+      </p>
+
+      <div class="entry">
+
+        <p>I devised a further application for machine learning which could be employed by a small pizzeria to determine how much food to produce. The U.S. Department of Agriculture states that roughly 30-40 percent of food is wasted in the United States. Alongside being interested in reducing waste for economic reasons, I believe that it is also important to minimize food wastage for other reasons. Various machine learning approaches may address these issues in distinct ways.</p>
+
+        <p>According to IBM, supervised learning involves training a model by analyzing examples along with their corresponding answers. Regression is a supervised learning type in which the desired output is numerical, for instance, a price or temperature. A pizzeria could utilize historical sales information and other factors such as the day of the week and local events to forecast how many pizzas it is likely to sell tomorrow. The quantity of pizzas is therefore the variable that a model would seek to predict.</p>
+
+        <p>Unsupervised learning may also prove valuable for a pizzeria. It can identify previously unknown trends. For instance, it can cluster days according to similarities in sales, weather and season without pre-assigned categories. K-means clustering could be employed to organize days containing comparable information into the same category. It may transpire that certain rainy weekends exhibit sales trends more akin to those of typical weekdays.</p>
+
+        <p>IBM further states that reinforcement learning entails making decisions and learning from environmental rewards. Within the pizzeria example, a pizzeria could incur a ‘fine’ for excessive food wastage. Conversely, it could receive a ‘reward’ for producing an amount of food near the ideal level. To effectively learn, the system should occasionally experiment with different levels of production and should not always adhere to the same approach. This example enabled me to appreciate the distinction between forecasting, trend analysis and learning from outcomes.</p>
+
+      </div>
+
+      <div class="references">
+
+        <h3>References</h3>
+
+        <ul class="references-list">
+
+          <li>
+            <span class="ref-number">4.</span>
+            <span>
+              IBM. (n.d.) What is machine learning?
+              <em>IBM Think.</em>
+              <a href="https://www.ibm.com/think/topics/machine-learning" target="_blank" rel="noopener noreferrer">ibm.com/think/topics/machine-learning</a>
+            </span>
+          </li>
+
+          <li>
+            <span class="ref-number">10.</span>
+            <span>
+              U.S. Department of Agriculture, Agricultural Research Service.
+              (n.d.) Finding creative solutions to fight food waste and loss.
+              <em>USDA ARS.</em>
+              <a href="https://www.ars.usda.gov/oc/utm/finding-creative-solutions-to-fight-food-waste-and-loss/" target="_blank" rel="noopener noreferrer">ars.usda.gov/oc/utm/finding-creative-solutions-to-fight-food-waste-and-loss/</a>.
+            </span>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <a class="section-home" href="#home">
+        &larr; Home / About Me
+      </a>
+
     </section>
 
-    <!-- ===== AI USE / CREDITS ===== -->
 
-    <section id="ai-use">
-        <div class="section-number">Transparency</div>
-        <h2>AI Use &amp; Credits</h2>
+    <!-- LEARNING OUTCOME 5 -->
 
-        <div class="ai-log">
+    <section class="outcome-card" id="generative-ai">
 
-            <h3>Format 2: AI Collaboration Log</h3>
+      <span class="outcome-number">Learning Outcome 05</span>
 
-            <p>
-                <strong>Tool &amp; version:</strong><br>
-                ChatGPT — GPT-5.6 Luna
-            </p>
+      <h2>Generative AI &amp; Large Language Models</h2>
 
-            <p>
-                <strong>Date(s) of use:</strong><br>
-                September 23, 2026
-            </p>
+      <p class="full-outcome">
+        Describe how generative AI and large language models operate
+        at a conceptual level and evaluate their appropriate use.
+      </p>
 
-            <p>
-                <strong>Purpose:</strong><br>
-                I used ChatGPT to help me plan, design, and build the HTML/CSS structure of my CS 180 portfolio website. I also used it to work through the portfolio lab questions and make iterative design decisions while keeping the About Me writing as my own work.
-            </p>
+      <div class="entry">
 
-            <p>
-                <strong>AI's contribution:</strong><br>
-                ChatGPT helped me plan the structure of my website. It helped me decide to use a one-page scrolling portfolio with a navigation bar, five learning-outcome sections, and an AI Use/Credits section. It provided HTML and CSS for the portfolio, including the page layout, navigation, About Me section, five course-outcome sections, AI Use/Credits section, responsive design, and visual styling. It also helped implement a sticky navigation bar and later modified the CSS to add subtle purple glow effects to the portfolio cards after I requested that change. ChatGPT also helped organize the requirements for this AI Collaboration Log based on the course's Format 2 instructions.
-            </p>
+        <p>I considered how generative AI could support me in composing an email conveying information regarding a future co-op opportunity to a company. Whilst I wish for my email to be both professional and truthful, a language model could prove beneficial in constructing an initial version. Unlike other AI types, generative AI can formulate text as opposed to merely providing numerical or categorical data. I would still retain control over the final email.</p>
 
-            <p>
-                <strong>Human contributions:</strong><br>
-                I provided all of the writing for my About Me section. I selected the website structure and made the design decisions throughout the process. I chose purple and white as the color scheme, a modern and futuristic style, no photo, a dark purple background, a sticky navigation bar, a large name heading for the About Me section, and a deep/dark purple aesthetic. I reviewed the initial website generated with AI and decided that I liked the design. I then requested a subtle purple glow effect while choosing not to add a Back to Top button or a tagline. I reviewed the revised design and approved the final appearance. I also selected which AI-generated suggestions and code to use in my website and put the resulting website into my GitHub repository.
-            </p>
+        <p>IBM details that large language models first analyze a prompt and divide it into ‘tokens’. They then utilize this to anticipate which token is likely to follow. Altering aspects of a prompt can additionally influence the nature of the output. This relates to our Week 9 laboratory session, in which we investigated how words are subdivided. It has therefore assisted me to recognize the importance of formulating good prompts.</p>
 
-            <p>
-                <strong>Transcript:</strong><br>
-                    Student: I am going to use that about me, help me with the questions and building the actual website, asking me questions about the styling of the website as the lab specifies as we go.
+        <p>Within my email, I would state my area of study and desired co-op type and provide an example of my writing. Google Cloud emphasizes that furnishing both explicit guidance and examples can effectively shape an AI’s output. IBM cautions that AI can erroneously present false information in a convincing manner. Were my draft to refer to a company, I would verify this information by accessing the company’s official website prior to finalizing my email.</p>
 
-                    ChatGPT: The website will use the About Me as the home page, five learning-outcome sections, and an AI Use/Credits section. Before generating the website, we'll establish the design choices required by the lab.
+        <p>Moreover, I could input an actual job advert into the model so that it has concrete information to analyze. Following receipt of my draft email, I would amend it to better reflect my style and eliminate any inaccurate information. Utilizing generative AI can therefore be time-efficient, particularly when I am uncertain as to how to commence writing. Nevertheless, I must still validate the output and accept accountability for my communications.</p>
 
-                    Student: 1. Purple/white 2. modern and futuristic 3. No photo
+      </div>
 
-                    ChatGPT: The design choices are purple and white, modern and futuristic, and no photo. The next decisions are the background, navigation style, About Me layout, and purple aesthetic.
+      <div class="references">
 
-                    Student: 4C, 5B, 6A, 7B, also give me step by step what i need to do to create this page ont he github repo i already have set up
+        <h3>References</h3>
 
-                    ChatGPT: The selected design is a dark purple background, sticky navigation, a large "Ruhin Chakravarty" heading followed by the About Me, and a deep/dark purple aesthetic. I then provided step-by-step instructions for replacing the existing index.html in the GitHub repository with the portfolio HTML/CSS, including the navigation, About Me section, five learning outcomes, AI Use/Credits section, and footer.
+        <ul class="references-list">
 
-                    Student: i like it
+          <li>
+            <span class="ref-number">5.</span>
+            <span>
+              IBM. (n.d.) What are large language models (LLMs)?
+              <em>IBM Think.</em>
+              <a href="https://www.ibm.com/think/topics/large-language-models" target="_blank" rel="noopener noreferrer">ibm.com/think/topics/large-language-models</a>
+            </span>
+          </li>
 
-                    ChatGPT: The basic portfolio structure is in place. The next step is to make small visual refinements while keeping the overall design.
+          <li>
+            <span class="ref-number">6.</span>
+            <span>
+              China, C.R. (2023, updated 2026).
+              What are AI hallucinations?
+              <em>IBM Think.</em>
+              <a href="https://www.ibm.com/think/topics/ai-hallucinations" target="_blank" rel="noopener noreferrer">ibm.com/think/topics/ai-hallucinations</a>
+            </span>
+          </li>
 
-                    Student: 1A, 2B, 3B
+          <li>
+            <span class="ref-number">11.</span>
+            <span>
+              Vergadia, P., and Williams, K. (2023, August 14).
+              Tips to enhance your prompt-engineering abilities.
+              <em>Google Cloud Blog.</em>
+              <a href="https://cloud.google.com/blog/products/application-development/five-best-practices-for-prompt-engineering" target="_blank" rel="noopener noreferrer">cloud.google.com/blog/products/application-development/five-best-practices-for-prompt-engineering</a>.
+            </span>
+          </li>
 
-                    ChatGPT: The requested changes are a subtle purple glow, no Back to Top button, and no tagline. I provided CSS changes to add the subtle purple glow to the outcome cards and AI log while keeping the rest of the design unchanged.
+        </ul>
 
-                    Student: it looks good, now lets do the final ai collab log
+      </div>
 
-                    ChatGPT: We can now document the actual collaboration using the required Format 2 fields: tool and version, date(s) of use, purpose, AI contribution, human contributions, and transcript. The log should accurately describe the website-building process and the student's design decisions.
-            </p>
+      <a class="section-home" href="#home">
+        &larr; Home / About Me
+      </a>
 
-        </div>
     </section>
 
-    <!-- ===== FOOTER ===== -->
 
-    <footer>
-        <p>CS 180 Portfolio &mdash; Ruhin Chakravarty</p>
-    </footer>
+    <!-- AI COLLABORATION LOGS -->
+
+    <section class="ai-log" id="ai-use">
+
+      <p class="eyebrow">Transparency</p>
+      <h2>AI Use &amp; Credits</h2>
+
+      <p>
+        The following entries use Format 2 (AI Collaboration Log)
+        to describe my use of ChatGPT while building and
+        updating this website.
+      </p>
+
+
+      <!-- FIRST AI COLLABORATION LOG -->
+
+      <article class="ai-entry">
+
+        <h3>AI Collaboration Log 1: Original Website Build</h3>
+        <h4>Format 2: AI Collaboration Log</h4>
+
+        <p>
+          <strong>Tool &amp; version:</strong>
+          ChatGPT — GPT-5.6 Luna
+        </p>
+
+        <p>
+          <strong>Date(s) of use:</strong>
+          September 23, 2026
+        </p>
+
+        <p>
+          <strong>Purpose:</strong>
+          I used ChatGPT to help me plan, design, and build the
+          HTML/CSS structure of my CS 180 portfolio website.
+          I also used it to work through the portfolio lab questions
+          and make iterative design decisions while keeping the
+          About Me writing as my own work.
+        </p>
+
+        <p>
+          <strong>AI's contribution:</strong>
+          ChatGPT helped me plan the structure of my website.
+          It helped me decide to use a one-page scrolling portfolio
+          with a navigation bar, five learning-outcome sections,
+          and an AI Use/Credits section. It provided HTML and CSS
+          for the portfolio, including the page layout, navigation,
+          About Me section, five course-outcome sections,
+          AI Use/Credits section, responsive design, and visual
+          styling. It also helped implement a sticky navigation bar
+          and later modified the CSS to add subtle purple glow
+          effects to the portfolio cards after I requested that
+          change. ChatGPT also helped organize the requirements
+          for this AI Collaboration Log based on the course's
+          Format 2 instructions.
+        </p>
+
+        <p>
+          <strong>Human contributions:</strong>
+          I provided all of the writing for my About Me section.
+          I selected the website structure and made the design
+          decisions throughout the process. I chose purple and
+          white as the color scheme, a modern and futuristic style,
+          no photo, a dark purple background, a sticky navigation
+          bar, a large name heading for the About Me section,
+          and a deep/dark purple aesthetic. I reviewed the initial
+          website generated with AI and decided that I liked the
+          design. I then requested a subtle purple glow effect
+          while choosing not to add a Back to Top button or a
+          tagline. I reviewed the revised design and approved
+          the final appearance. I also selected which AI-generated
+          suggestions and code to use in my website and put the
+          resulting website into my GitHub repository.
+        </p>
+
+        <details class="transcript">
+
+          <summary>
+            <strong>Transcript</strong> (click to expand)
+          </summary>
+
+          <p>
+            <strong>Student:</strong>
+            I am going to use that about me, help me with the
+            questions and building the actual website, asking
+            me questions about the styling of the website as
+            the lab specifies as we go.
+          </p>
+
+          <p>
+            <strong>ChatGPT:</strong>
+            The website will use the About Me as the home page,
+            five learning-outcome sections, and an AI Use/Credits
+            section. Before generating the website, we'll establish
+            the design choices required by the lab.
+          </p>
+
+          <p>
+            <strong>Student:</strong>
+            1. Purple/white 2. modern and futuristic 3. No photo
+          </p>
+
+          <p>
+            <strong>ChatGPT:</strong>
+            The design choices are purple and white, modern and
+            futuristic, and no photo. The next decisions are the
+            background, navigation style, About Me layout,
+            and purple aesthetic.
+          </p>
+
+          <p>
+            <strong>Student:</strong>
+            4C, 5B, 6A, 7B, also give me step by step what i need
+            to do to create this page ont he github repo i already
+            have set up
+          </p>
+
+          <p>
+            <strong>ChatGPT:</strong>
+            The selected design is a dark purple background,
+            sticky navigation, a large "Ruhin Chakravarty"
+            heading followed by the About Me, and a deep/dark
+            purple aesthetic. I then provided step-by-step
+            instructions for replacing the existing index.html
+            in the GitHub repository with the portfolio HTML/CSS,
+            including the navigation, About Me section, five
+            learning outcomes, AI Use/Credits section, and footer.
+          </p>
+
+          <p>
+            <strong>Student:</strong>
+            i like it
+          </p>
+
+          <p>
+            <strong>ChatGPT:</strong>
+            The basic portfolio structure is in place. The next
+            step is to make small visual refinements while keeping
+            the overall design.
+          </p>
+
+          <p>
+            <strong>Student:</strong>
+            1A, 2B, 3B
+          </p>
+
+          <p>
+            <strong>ChatGPT:</strong>
+            The requested changes are a subtle purple glow,
+            no Back to Top button, and no tagline. I provided
+            CSS changes to add the subtle purple glow to the
+            outcome cards and AI log while keeping the rest
+            of the design unchanged.
+          </p>
+
+          <p>
+            <strong>Student:</strong>
+            it looks good, now lets do the final ai collab log
+          </p>
+
+          <p>
+            <strong>ChatGPT:</strong>
+            We can now document the actual collaboration using
+            the required Format 2 fields: tool and version,
+            date(s) of use, purpose, AI contribution, human
+            contributions, and transcript. The log should
+            accurately describe the website-building process
+            and the student's design decisions.
+          </p>
+
+        </details>
+
+      </article>
+
+
+      <!-- SECOND AI COLLABORATION LOG -->
+
+      <article class="ai-entry">
+
+        <h3>
+          AI Collaboration Log 2: Final Portfolio Website Integration
+        </h3>
+
+        <h4>Format 2: AI Collaboration Log</h4>
+
+        <p>
+          <strong>Tool &amp; version:</strong>
+          ChatGPT — GPT-6
+        </p>
+
+        <p>
+          <strong>Date(s) of use:</strong>
+          December 7–8, 2026
+        </p>
+
+        <p>
+          <strong>Purpose:</strong>
+          I used ChatGPT to help me finish building my CS 180
+          portfolio website by transferring my completed portfolio
+          writing from Google Docs into the HTML website code.
+          I also used it to organize my 11 outside references
+          underneath their corresponding learning-outcome
+          sections instead of having them all in one References
+          section. I then asked ChatGPT to provide the entire
+          website code in the chat so I could copy and paste it
+          into my GitHub repository. Finally, I used ChatGPT to
+          add my original AI Collaboration Log and create a
+          second log documenting this part of the website-building
+          process.
+        </p>
+
+        <p>
+          <strong>AI's contribution:</strong>
+          ChatGPT accessed my Final CS 180 Portfolio Writing
+          Google Doc through Google Drive and transferred the
+          writing into the five learning-outcome sections of my
+          website. It organized the 11 outside sources into
+          separate References subsections underneath the five
+          learning outcomes and made the source links clickable.
+          ChatGPT generated an updated HTML file while keeping
+          the original dark-purple design, sticky navigation bar,
+          About Me section, and purple glow effects. It also
+          provided the complete HTML and CSS code directly in
+          the chat so I could copy and paste it into GitHub.
+          After I requested AI citations, ChatGPT added an
+          AI Use &amp; Credits section containing two collaboration
+          logs. When I provided my original citation, ChatGPT
+          helped prepare the second one using the same Format 2
+          instructions and amount of detail.
+        </p>
+
+        <p>
+          <strong>Human contributions:</strong>
+          I selected Final CS 180 Portfolio Writing as the
+          document to use for the website and instructed ChatGPT
+          to transfer its writing without changing the main
+          content. I decided that each of the five learning
+          outcomes should have its own References subsection,
+          with the relevant sources placed directly underneath
+          the writing. I requested the complete website code
+          in the chat because I wanted to copy and paste it into
+          my GitHub repository myself. I also instructed ChatGPT
+          to add both AI Collaboration Logs to the website.
+          When ChatGPT could not find the exact wording of my
+          original citation, I provided the complete original
+          log and asked it to make the second one follow the
+          same format. I remained responsible for reviewing
+          the generated code, deciding which changes to use,
+          and updating my GitHub website.
+        </p>
+
+        <details class="transcript">
+
+          <summary>
+            <strong>Transcript</strong> (click to expand)
+          </summary>
+
+          <p>
+            <strong>Student:</strong>
+            I will ask for an ai citation in the future in the
+            format I sent at the beginning of this chat. Have
+            everything in the citation be after this prompt and
+            your answer.
+          </p>
+
+          <p>
+            <strong>ChatGPT:</strong>
+            Understood. When you ask me to create the AI
+            citation, I'll use the Format 2 AI Collaboration
+            Log. The citation will cover only the conversation
+            starting with your latest prompt and my response
+            onward.
+          </p>
+
+          <p>
+            <strong>Student:</strong>
+            Take Final CS 180 Portfolio Writing and put the
+            writing into the website code, so I can copy and
+            paste it in for the website code. Also, put the
+            references underneath the corresponding sections
+            with a subsection called "references" for each
+            of the 5 sections.
+          </p>
+
+          <p>
+            <strong>ChatGPT:</strong>
+            I retrieved the final portfolio writing from
+            Google Drive and created updated HTML and CSS
+            code for the website. I placed the five
+            learning-outcome entries into their corresponding
+            sections and organized all 11 references into
+            separate References subsections. I kept the
+            original dark-purple styling, navigation bar,
+            About Me section, and AI Use &amp; Credits section.
+            I also provided an updated index.html file for
+            the website.
+          </p>
+
+          <p>
+            <strong>Student:</strong>
+            put the actual code into the chat so I can copy
+            and paste it into github
+          </p>
+
+          <p>
+            <strong>ChatGPT:</strong>
+            I provided the complete index.html code directly
+            in the conversation, including the HTML structure,
+            CSS styling, five learning outcomes, individual
+            References subsections, About Me section, and
+            AI Use &amp; Credits placeholder. I explained that
+            the code could be copied into the existing
+            index.html file in GitHub.
+          </p>
+
+          <p>
+            <strong>Student:</strong>
+            insert the other citation you made a while ago
+            and add the citation for this one aswell
+          </p>
+
+          <p>
+            <strong>ChatGPT:</strong>
+            I added two AI Collaboration Logs to the
+            website's AI Use &amp; Credits section. I used the
+            course's Format 2 categories, including tool and
+            version, dates, purpose, AI contribution, human
+            contributions, and transcript. Since I could
+            not locate the exact wording of the original
+            citation, I created a reconstructed version
+            and explained that the original details needed
+            to be checked.
+          </p>
+
+          <p>
+            <strong>Student:</strong>
+            This was the first one, make the second citation
+            like this aswell.
+          </p>
+
+          <p>
+            <strong>ChatGPT:</strong>
+            I used the original AI Collaboration Log that
+            the student supplied as the formatting reference.
+            I prepared a more detailed second log describing
+            the Google Docs transfer, HTML website updates,
+            organization of references, and addition of the
+            AI citations, while keeping the reporting period
+            limited to the newer collaboration.
+          </p>
+
+        </details>
+
+      </article>
+
+      <a class="section-home" href="#home">
+        &larr; Home / About Me
+      </a>
+
+    </section>
+
+  </main>
+
+  <footer>
+    CS 180 Portfolio &middot; Ruhin Chakravarty
+  </footer>
 
 </body>
 </html>
