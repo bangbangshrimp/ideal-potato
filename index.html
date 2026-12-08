@@ -6,7 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="CS 180 portfolio with five learning outcomes and supporting references.">
   <title>Ruhin Chakravarty | CS 180 Portfolio</title>
-
   <style>
     :root {
       color-scheme: dark;
@@ -20,14 +19,8 @@
       --muted: #cbbce0;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 100px;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 
     body {
       margin: 0;
@@ -40,13 +33,8 @@
         var(--bg);
     }
 
-    a {
-      color: var(--accent-light);
-    }
-
-    a:hover {
-      color: #fff;
-    }
+    a { color: var(--accent-light); }
+    a:hover { color: #fff; }
 
     a:focus-visible {
       outline: 2px solid var(--accent-light);
@@ -106,13 +94,9 @@
       margin: 0 auto;
     }
 
-    section {
-      scroll-margin-top: 105px;
-    }
+    section { scroll-margin-top: 105px; }
 
-    .hero {
-      padding: 85px 0 50px;
-    }
+    .hero { padding: 85px 0 50px; }
 
     .eyebrow {
       color: var(--accent);
@@ -142,15 +126,13 @@
       font-size: 1.05rem;
     }
 
-    /* LARGER PARAGRAPH FONT */
+    /* Larger paragraph text */
     p {
       margin: 0 0 17px;
       font-size: 1.15rem;
     }
 
-    p:last-child {
-      margin-bottom: 0;
-    }
+    p:last-child { margin-bottom: 0; }
 
     .intro-card,
     .outcome-card,
@@ -163,13 +145,8 @@
         0 0 18px rgba(139, 77, 204, 0.18);
     }
 
-    .intro-card {
-      padding: 34px;
-    }
-
-    .intro-card h2 {
-      margin-top: 0;
-    }
+    .intro-card { padding: 34px; }
+    .intro-card h2 { margin-top: 0; }
 
     .intro-card p,
     .outcome-card p {
@@ -190,7 +167,6 @@
       font-weight: 800;
     }
 
-    /* LARGER LEARNING OUTCOME DESCRIPTION */
     .full-outcome {
       color: var(--accent-light);
       font-size: 1.08rem;
@@ -198,9 +174,7 @@
       font-weight: 600;
     }
 
-    .entry p {
-      margin-bottom: 18px;
-    }
+    .entry p { margin-bottom: 18px; }
 
     .references {
       margin-top: 31px;
@@ -208,9 +182,7 @@
       border-top: 1px solid var(--border);
     }
 
-    .references h3 {
-      color: #fff;
-    }
+    .references h3 { color: #fff; }
 
     .references-list {
       list-style: none;
@@ -255,9 +227,7 @@
       margin: 38px 0 72px;
     }
 
-    .ai-log p {
-      color: var(--muted);
-    }
+    .ai-log p { color: var(--muted); }
 
     .ai-entry {
       border-top: 1px solid var(--border);
@@ -276,8 +246,28 @@
       margin: 7px 0 16px;
     }
 
-    .ai-entry strong {
-      color: var(--text);
+    .ai-entry strong { color: var(--text); }
+
+    /* Format 1 citation box */
+    .single-use-citation {
+      margin-top: 22px;
+      padding: 20px 22px;
+      background: var(--panel-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+    }
+
+    .single-use-citation p { margin-bottom: 14px; }
+
+    .citation-placeholder {
+      overflow-wrap: anywhere;
+      color: var(--accent-light);
+    }
+
+    .ai-log .log-note {
+      font-style: italic;
+      font-size: 0.88rem;
     }
 
     .transcript {
@@ -293,13 +283,8 @@
       color: var(--accent-light);
     }
 
-    .transcript p {
-      margin: 14px 0;
-    }
-
-    .transcript p:last-child {
-      margin-bottom: 0;
-    }
+    .transcript p { margin: 14px 0; }
+    .transcript p:last-child { margin-bottom: 0; }
 
     footer {
       color: var(--muted);
@@ -310,13 +295,8 @@
     }
 
     @media (max-width: 650px) {
-      .hero {
-        padding: 54px 0 28px;
-      }
-
-      .nav-inner {
-        justify-content: center;
-      }
+      .hero { padding: 54px 0 28px; }
+      .nav-inner { justify-content: center; }
 
       .nav-links {
         justify-content: center;
@@ -329,15 +309,11 @@
         padding: 23px 20px;
       }
 
-      .outcome-card {
-        margin: 20px 0;
-      }
+      .outcome-card { margin: 20px 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
@@ -362,9 +338,10 @@
     </div>
   </nav>
 
+
   <main>
 
-    <!-- HOME / ABOUT ME -->
+    <!-- ABOUT ME -->
 
     <section class="hero" id="home">
       <p class="eyebrow">CS 180 Portfolio</p>
@@ -383,7 +360,6 @@
     <!-- LEARNING OUTCOME 1 -->
 
     <section class="outcome-card" id="history">
-
       <span class="outcome-number">Learning Outcome 01</span>
       <h2>AI History &amp; Development</h2>
 
@@ -393,7 +369,6 @@
       </p>
 
       <div class="entry">
-
         <p>I considered an app that provides real-time subtitles for basketball matches. Google’s Live Transcribe app does this on an Android phone and can recognize further sounds, including laughter and music, which may be important in a noisy basketball match. This allowed me to relate AI’s past to a potentially relevant application.</p>
 
         <p>IBM’s ‘The History of Artificial Intelligence’ article describes how the 1956 Dartmouth workshop is commonly recognized as the start of the AI discipline. At first, AI’s operated by following a set of rules to complete a task. Someone with an unusual way of speaking, or who uses a new expression, would present difficulties for such an AI. Therefore, early AI struggled to adapt to novel situations.</p>
@@ -401,7 +376,6 @@
         <p>AI then shifted to analyzing data and learned from this to carry out a task. For instance, a model could be trained on numerous audio files and the correct text versions of these. If a player’s name is difficult to recognize, contextual words may allow a model to more accurately predict which name is being referred to. Here, I have related ML development to an up-to-date audio-related application.</p>
 
         <p>Furthermore, I believe that reflecting on the AI winters is important. Although an AI may perform well in one instance, it is by no means guaranteed that it will always do so. Were I to test the aforementioned app, I would investigate its performance in a range of conditions such as various accents, noisy environments and differing speeds of speech so that I was confident in its reliability for a live basketball match.</p>
-
       </div>
 
       <div class="references">
@@ -414,9 +388,7 @@
               IBM. (n.d.) The history of artificial intelligence.
               <em>IBM Think.</em>
               <a href="https://www.ibm.com/think/topics/history-of-artificial-intelligence"
-                 target="_blank" rel="noopener noreferrer">
-                ibm.com/think/topics/history-of-artificial-intelligence
-              </a>
+                 target="_blank" rel="noopener noreferrer">ibm.com/think/topics/history-of-artificial-intelligence</a>
             </span>
           </li>
 
@@ -426,24 +398,19 @@
               Google. (n.d.) Use Live Transcribe.
               <em>Android Accessibility Help.</em>
               <a href="https://support.google.com/accessibility/android/answer/9158064"
-                 target="_blank" rel="noopener noreferrer">
-                support.google.com/accessibility/android/answer/9158064
-              </a>.
+                 target="_blank" rel="noopener noreferrer">support.google.com/accessibility/android/answer/9158064</a>.
             </span>
           </li>
         </ul>
       </div>
 
-      <a class="section-home" href="#home">
-        &larr; Home / About Me
-      </a>
+      <a class="section-home" href="#home">← Home / About Me</a>
     </section>
 
 
     <!-- LEARNING OUTCOME 2 -->
 
     <section class="outcome-card" id="ethics">
-
       <span class="outcome-number">Learning Outcome 02</span>
       <h2>AI Ethics &amp; Society</h2>
 
@@ -453,7 +420,6 @@
       </p>
 
       <div class="entry">
-
         <p>I considered a novel application for AI in schools in which software is used to supervise students taking online examinations. Should a program detect that a student is frequently averting their gaze, it may wrongly assume that this behavior is nefarious. Even if a student was merely daydreaming or briefly looked away, they may thus be falsely accused of wrongdoing despite having in fact done nothing wrong.</p>
 
         <p>According to the Center for Democracy and Technology, head, eye and body movement can all be tracked by online supervision programs. Students with disabilities can also be singled out by such programs as their disability-associated behavior or movement may differ. As we learned in Week 3, although applying the same rules to all students appears equitable, this is not always the case and inequity can occur.</p>
@@ -461,7 +427,6 @@
         <p>Additionally, the principle of proportionate trust is relevant. Although a supervisor program may highlight an issue relating to a student, a teacher should investigate further and not automatically assume that cheating has occurred. Due to the potentially severe ramifications (for instance, an academic penalty could affect a student’s grade or history), I believe that a human should always investigate and hear a student’s perspective in these circumstances.</p>
 
         <p>Privacy is also relevant here. Software may film students in their personal environment. The European Data Protection Supervisor highlights that some online supervision programs utilize an additional camera to obtain a wider view of a student’s room. It also cautions that there can be privacy issues around recording video and audio in private areas. Again, this illustrates that both technological design and human decision-making are integral to implementing ethically sound AI.</p>
-
       </div>
 
       <div class="references">
@@ -475,9 +440,7 @@
               How automated test proctoring software discriminates against disabled students.
               <em>Center for Democracy and Technology.</em>
               <a href="https://cdt.org/insights/how-automated-test-proctoring-software-discriminates-against-disabled-students/"
-                 target="_blank" rel="noopener noreferrer">
-                cdt.org/insights/how-automated-test-proctoring-software-discriminates-against-disabled-students/
-              </a>
+                 target="_blank" rel="noopener noreferrer">cdt.org/insights/how-automated-test-proctoring-software-discriminates-against-disabled-students/</a>
             </span>
           </li>
 
@@ -488,24 +451,19 @@
               Automated proctoring.
               <em>EDPS TechSonar.</em>
               <a href="https://www.edps.europa.eu/data-protection/technology-monitoring/techsonar/automated-proctoring_en"
-                 target="_blank" rel="noopener noreferrer">
-                edps.europa.eu/data-protection/technology-monitoring/techsonar/automated-proctoring_en
-              </a>.
+                 target="_blank" rel="noopener noreferrer">edps.europa.eu/data-protection/technology-monitoring/techsonar/automated-proctoring_en</a>.
             </span>
           </li>
         </ul>
       </div>
 
-      <a class="section-home" href="#home">
-        &larr; Home / About Me
-      </a>
+      <a class="section-home" href="#home">← Home / About Me</a>
     </section>
 
 
     <!-- LEARNING OUTCOME 3 -->
 
     <section class="outcome-card" id="techniques">
-
       <span class="outcome-number">Learning Outcome 03</span>
       <h2>Search &amp; Adversarial Reasoning</h2>
 
@@ -515,7 +473,6 @@
       </p>
 
       <div class="entry">
-
         <p>Being a keen Philadelphia sports fan, I considered how AI may assist a football coach to choose a play in a tight game. The coach must take into account several factors such as the current score, remaining time, and down and distance. Football teams can either run or pass the ball. The coach will aim to select the play most likely to result in a team’s victory.</p>
 
         <p>Although a search tree could visually represent various plays alongside their potential outcomes, football differs from navigating a cave, as the opposing team will endeavor to prevent a team from succeeding. Furthermore, a defense’s reaction to a given play may vary. Thus, an offense must consider how a defense will respond. Consequently, adversarial search is a relevant concept in this scenario.</p>
@@ -523,7 +480,6 @@
         <p>As explained by the Computer History Museum, the minimax technique considers both potential moves and the opponent’s likely subsequent moves in order to determine the most appropriate course of action. Alpha-beta pruning is also utilized to disregard sections of a search tree which cannot improve a decision – an efficient process. Within the football example, an AI could analyze different plays, whilst also considering the most effective defense responses. Pruning would enable it to disregard sub-optimal decisions.</p>
 
         <p>Whilst the mini-game trees analyzed in class were relatively simple, actual football would continue to pose greater challenges. The NFL’s Next Gen Stats Decision Guide already analyses fourth-down decisions by assessing both the likelihood of victory and of achieving a first down. Rather than strictly applying the precise minimax approach we analyzed, this resource employs machine learning models. Nonetheless, it demonstrates how computers can be employed to analyze options within a game. I would again value this analysis as another point of view, however, and would not rely upon it to guarantee success.</p>
-
       </div>
 
       <div class="references">
@@ -537,9 +493,7 @@
               The minimax algorithm and alpha-beta pruning.
               <em>Mastering the Game.</em>
               <a href="https://www.computerhistory.org/chess/thm-42b86c6ab9811/"
-                 target="_blank" rel="noopener noreferrer">
-                computerhistory.org/chess/thm-42b86c6ab9811/
-              </a>
+                 target="_blank" rel="noopener noreferrer">computerhistory.org/chess/thm-42b86c6ab9811/</a>
             </span>
           </li>
 
@@ -551,24 +505,19 @@
               A new analytics tool for fourth down, two-point conversions.
               <em>NFL.com.</em>
               <a href="https://www.nfl.com/news/introducing-the-next-gen-stats-decision-guide-a-new-analytics-tool-for-fourth-do"
-                 target="_blank" rel="noopener noreferrer">
-                nfl.com/news/introducing-the-next-gen-stats-decision-guide-a-new-analytics-tool-for-fourth-do
-              </a>.
+                 target="_blank" rel="noopener noreferrer">nfl.com/news/introducing-the-next-gen-stats-decision-guide-a-new-analytics-tool-for-fourth-do</a>.
             </span>
           </li>
         </ul>
       </div>
 
-      <a class="section-home" href="#home">
-        &larr; Home / About Me
-      </a>
+      <a class="section-home" href="#home">← Home / About Me</a>
     </section>
 
 
     <!-- LEARNING OUTCOME 4 -->
 
     <section class="outcome-card" id="machine-learning">
-
       <span class="outcome-number">Learning Outcome 04</span>
       <h2>Machine Learning Approaches</h2>
 
@@ -578,7 +527,6 @@
       </p>
 
       <div class="entry">
-
         <p>I devised a further application for machine learning which could be employed by a small pizzeria to determine how much food to produce. The U.S. Department of Agriculture states that roughly 30-40 percent of food is wasted in the United States. Alongside being interested in reducing waste for economic reasons, I believe that it is also important to minimize food wastage for other reasons. Various machine learning approaches may address these issues in distinct ways.</p>
 
         <p>According to IBM, supervised learning involves training a model by analyzing examples along with their corresponding answers. Regression is a supervised learning type in which the desired output is numerical, for instance, a price or temperature. A pizzeria could utilize historical sales information and other factors such as the day of the week and local events to forecast how many pizzas it is likely to sell tomorrow. The quantity of pizzas is therefore the variable that a model would seek to predict.</p>
@@ -586,7 +534,6 @@
         <p>Unsupervised learning may also prove valuable for a pizzeria. It can identify previously unknown trends. For instance, it can cluster days according to similarities in sales, weather and season without pre-assigned categories. K-means clustering could be employed to organize days containing comparable information into the same category. It may transpire that certain rainy weekends exhibit sales trends more akin to those of typical weekdays.</p>
 
         <p>IBM further states that reinforcement learning entails making decisions and learning from environmental rewards. Within the pizzeria example, a pizzeria could incur a ‘fine’ for excessive food wastage. Conversely, it could receive a ‘reward’ for producing an amount of food near the ideal level. To effectively learn, the system should occasionally experiment with different levels of production and should not always adhere to the same approach. This example enabled me to appreciate the distinction between forecasting, trend analysis and learning from outcomes.</p>
-
       </div>
 
       <div class="references">
@@ -599,9 +546,7 @@
               IBM. (n.d.) What is machine learning?
               <em>IBM Think.</em>
               <a href="https://www.ibm.com/think/topics/machine-learning"
-                 target="_blank" rel="noopener noreferrer">
-                ibm.com/think/topics/machine-learning
-              </a>
+                 target="_blank" rel="noopener noreferrer">ibm.com/think/topics/machine-learning</a>
             </span>
           </li>
 
@@ -612,24 +557,19 @@
               (n.d.) Finding creative solutions to fight food waste and loss.
               <em>USDA ARS.</em>
               <a href="https://www.ars.usda.gov/oc/utm/finding-creative-solutions-to-fight-food-waste-and-loss/"
-                 target="_blank" rel="noopener noreferrer">
-                ars.usda.gov/oc/utm/finding-creative-solutions-to-fight-food-waste-and-loss/
-              </a>.
+                 target="_blank" rel="noopener noreferrer">ars.usda.gov/oc/utm/finding-creative-solutions-to-fight-food-waste-and-loss/</a>.
             </span>
           </li>
         </ul>
       </div>
 
-      <a class="section-home" href="#home">
-        &larr; Home / About Me
-      </a>
+      <a class="section-home" href="#home">← Home / About Me</a>
     </section>
 
 
     <!-- LEARNING OUTCOME 5 -->
 
     <section class="outcome-card" id="generative-ai">
-
       <span class="outcome-number">Learning Outcome 05</span>
       <h2>Generative AI &amp; Large Language Models</h2>
 
@@ -639,7 +579,6 @@
       </p>
 
       <div class="entry">
-
         <p>I considered how generative AI could support me in composing an email conveying information regarding a future co-op opportunity to a company. Whilst I wish for my email to be both professional and truthful, a language model could prove beneficial in constructing an initial version. Unlike other AI types, generative AI can formulate text as opposed to merely providing numerical or categorical data. I would still retain control over the final email.</p>
 
         <p>IBM details that large language models first analyze a prompt and divide it into ‘tokens’. They then utilize this to anticipate which token is likely to follow. Altering aspects of a prompt can additionally influence the nature of the output. This relates to our Week 9 laboratory session, in which we investigated how words are subdivided. It has therefore assisted me to recognize the importance of formulating good prompts.</p>
@@ -647,7 +586,6 @@
         <p>Within my email, I would state my area of study and desired co-op type and provide an example of my writing. Google Cloud emphasizes that furnishing both explicit guidance and examples can effectively shape an AI’s output. IBM cautions that AI can erroneously present false information in a convincing manner. Were my draft to refer to a company, I would verify this information by accessing the company’s official website prior to finalizing my email.</p>
 
         <p>Moreover, I could input an actual job advert into the model so that it has concrete information to analyze. Following receipt of my draft email, I would amend it to better reflect my style and eliminate any inaccurate information. Utilizing generative AI can therefore be time-efficient, particularly when I am uncertain as to how to commence writing. Nevertheless, I must still validate the output and accept accountability for my communications.</p>
-
       </div>
 
       <div class="references">
@@ -660,9 +598,7 @@
               IBM. (n.d.) What are large language models (LLMs)?
               <em>IBM Think.</em>
               <a href="https://www.ibm.com/think/topics/large-language-models"
-                 target="_blank" rel="noopener noreferrer">
-                ibm.com/think/topics/large-language-models
-              </a>
+                 target="_blank" rel="noopener noreferrer">ibm.com/think/topics/large-language-models</a>
             </span>
           </li>
 
@@ -673,9 +609,7 @@
               What are AI hallucinations?
               <em>IBM Think.</em>
               <a href="https://www.ibm.com/think/topics/ai-hallucinations"
-                 target="_blank" rel="noopener noreferrer">
-                ibm.com/think/topics/ai-hallucinations
-              </a>
+                 target="_blank" rel="noopener noreferrer">ibm.com/think/topics/ai-hallucinations</a>
             </span>
           </li>
 
@@ -686,34 +620,31 @@
               Tips to enhance your prompt-engineering abilities.
               <em>Google Cloud Blog.</em>
               <a href="https://cloud.google.com/blog/products/application-development/five-best-practices-for-prompt-engineering"
-                 target="_blank" rel="noopener noreferrer">
-                cloud.google.com/blog/products/application-development/five-best-practices-for-prompt-engineering
-              </a>.
+                 target="_blank" rel="noopener noreferrer">cloud.google.com/blog/products/application-development/five-best-practices-for-prompt-engineering</a>.
             </span>
           </li>
         </ul>
       </div>
 
-      <a class="section-home" href="#home">
-        &larr; Home / About Me
-      </a>
+      <a class="section-home" href="#home">← Home / About Me</a>
     </section>
 
 
-    <!-- AI USE & CREDITS -->
+    <!-- AI USE AND CREDITS -->
 
     <section class="ai-log" id="ai-use">
       <p class="eyebrow">Transparency</p>
       <h2>AI Use &amp; Credits</h2>
 
       <p>
-        The following entries use Format 2 (AI Collaboration Log)
-        to describe my use of ChatGPT while building and updating
-        this website.
+        The entries below document my use of ChatGPT while
+        building and updating this website. The space between
+        the two collaboration logs is reserved for a Format 1
+        single-use citation.
       </p>
 
 
-      <!-- FIRST AI COLLABORATION LOG -->
+      <!-- FIRST COLLABORATION LOG -->
 
       <article class="ai-entry">
         <h3>AI Collaboration Log 1: Original Website Build</h3>
@@ -735,7 +666,7 @@
         </p>
 
         <p>
-          <strong>AI's contribution:</strong>
+          <strong>AI’s contribution:</strong>
           ChatGPT helped me plan the structure of my website. It helped me decide to use a one-page scrolling portfolio with a navigation bar, five learning-outcome sections, and an AI Use/Credits section. It provided HTML and CSS for the portfolio, including the page layout, navigation, About Me section, five course-outcome sections, AI Use/Credits section, responsive design, and visual styling. It also helped implement a sticky navigation bar and later modified the CSS to add subtle purple glow effects to the portfolio cards after I requested that change. ChatGPT also helped organize the requirements for this AI Collaboration Log based on the course's Format 2 instructions.
         </p>
 
@@ -772,18 +703,37 @@
           <p><strong>Student:</strong> it looks good, now lets do the final ai collab log</p>
 
           <p><strong>ChatGPT:</strong> We can now document the actual collaboration using the required Format 2 fields: tool and version, date(s) of use, purpose, AI contribution, human contributions, and transcript. The log should accurately describe the website-building process and the student's design decisions.</p>
-
         </details>
       </article>
 
 
-      <!-- SECOND AI COLLABORATION LOG -->
+      <!-- FORMAT 1: SINGLE-USE CITATION -->
+      <!-- Fill in this section when you have a single-use citation -->
+
+      <article class="ai-entry" id="single-use-citation">
+        <h3>Single-Use AI Citation</h3>
+        <h4>Format 1: Single-Use Citation</h4>
+
+        <p>
+          Use this space for one AI request that involved a single
+          prompt and a single response, with no back-and-forth revision.
+          Replace the bracketed placeholders below with the details
+          of that use.
+        </p>
+
+        <div class="single-use-citation">
+          <p class="citation-placeholder">
+            &ldquo;[The full prompt, exactly as submitted.]&rdquo;
+            [Tool name] ([Year]). [Version] [type]. [URL]
+          </p>
+        </div>
+      </article>
+
+
+      <!-- SECOND COLLABORATION LOG -->
 
       <article class="ai-entry">
-        <h3>
-          AI Collaboration Log 2: Final Portfolio Website Integration
-        </h3>
-
+        <h3>AI Collaboration Log 2: Final Portfolio Website Integration</h3>
         <h4>Format 2: AI Collaboration Log</h4>
 
         <p>
@@ -802,7 +752,7 @@
         </p>
 
         <p>
-          <strong>AI's contribution:</strong>
+          <strong>AI’s contribution:</strong>
           ChatGPT accessed my Final CS 180 Portfolio Writing Google Doc through Google Drive and transferred the writing into the five learning-outcome sections of my website. It organized the 11 outside sources into separate References subsections underneath the five learning outcomes and made the source links clickable. ChatGPT generated an updated HTML file while keeping the original dark-purple design, sticky navigation bar, About Me section, and purple glow effects. It also provided the complete HTML and CSS code directly in the chat so I could copy and paste it into GitHub. After I requested AI citations, ChatGPT added an AI Use &amp; Credits section containing two collaboration logs. When I provided my original citation, ChatGPT helped prepare the second one using the same Format 2 instructions and amount of detail.
         </p>
 
@@ -831,13 +781,10 @@
           <p><strong>Student:</strong> This was the first one, make the second citation like this aswell.</p>
 
           <p><strong>ChatGPT:</strong> I used the original AI Collaboration Log that the student supplied as the formatting reference. I prepared a more detailed second log describing the Google Docs transfer, HTML website updates, organization of references, and addition of the AI citations, while keeping the reporting period limited to the newer collaboration.</p>
-
         </details>
       </article>
 
-      <a class="section-home" href="#home">
-        &larr; Home / About Me
-      </a>
+      <a class="section-home" href="#home">← Home / About Me</a>
     </section>
 
   </main>
